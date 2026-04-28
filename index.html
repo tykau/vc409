@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #4ec0ca 0%, #6ecad4 50%, #8ed5de 100%);
+            font-family: 'Press Start 2P', cursive;
+            overflow: hidden;
+        }
+        
+        .game-wrapper {
+            position: relative;
+        }
+        
+        #gameCanvas {
+            display: block;
+            border-radius: 12px;
+            box-shadow: 
+                0 0 0 6px #3a2a32,
+                0 8px 32px rgba(0,0,0,0.4),
+                0 0 60px rgba(112,197,206,0.3);
+        }
+        
+        #score {
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 44px;
+            text-shadow: 
+                3px 3px 0 #3a2a32,
+                -1px -1px 0 #3a2a32,
+                1px -1px 0 #3a2a32,
+                -1px 1px 0 #3a2a32;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        #score.visible {
+            opacity: 1;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 20;
+            text-shadow: 
+                3px 3px 0 #3a2a32,
+                -1px -1px 0 #3a2a32,
+                1px -1px 0 #3a2a32,
+                -1px 1px 0 #3a2a32;
+        }
+        
+        #startScreen h1 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            color: #f7d51d;
+            animation: titlePulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .overlay p {
+            font-size: 11px;
+            line-height: 1.8;
+            color: #fafafa;
+        }
+        
+        .overlay .subtitle {
+            font-size: 10px;
+            color: #f0e68c;
+            margin-top: 8px;
+        }
+        
+        #gameOverScreen.hidden {
+            display: none !important;
+        }
+        
+        #gameOverScreen h2 {
+            font-size: 28px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+        
+        #finalScore {
+            font-size: 18px;
+            margin: 16px 0;
+            color: #f7d51d;
+        }
+        
+        #restartBtn {
+            margin-top: 24px;
+            padding: 14px 36px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            background: linear-gradient(180deg, #9fea3d 0%, #7cb828 100%);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #2d4a0e;
+            box-shadow: 
+                0 4px 0 #4a7c12,
+                0 6px 8px rgba(0,0,0,0.3);
+            transition: all 0.1s;
+        }
+        
+        #restartBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 6px 0 #4a7c12,
+                0 8px 12px rgba(0,0,0,0.3);
+        }
+        
+        #restartBtn:active {
+            transform: translateY(2px);
+            box-shadow: 
+                0 2px 0 #4a7c12,
+                0 3px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-wrapper">
+        <canvas id="gameCanvas"></canvas>
+        <div id="score">0</div>
+        <div id="startScreen" class="overlay">
+            <h1>FLAPPY BIRD</h1>
+            <p>Нажмите ПРОБЕЛ или ЛКМ</p>
+            <p class="subtitle">чтобы начать игру</p>
+        </div>
+        <div id="gameOverScreen" class="overlay hidden">
+            <h2>GAME OVER</h2>
+            <p>Счёт:</p>
+            <div id="finalScore">0</div>
+            <button id="restartBtn">ИГРАТЬ</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
